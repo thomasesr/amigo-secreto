@@ -46,6 +46,18 @@ cargo run --release            # serve a UI e a API em http://127.0.0.1:8080
 docker compose up --build -d
 ```
 
+Ou pelo script de build, que marca a imagem com o commit exato que a gerou:
+
+```bash
+scripts/build.sh                      # tags :<sha-curto> e :latest
+scripts/build.sh --run 8080           # builda e sobe o container
+scripts/build.sh -r ghcr.io/seu-user --push   # publica num registry
+scripts/build.sh --help               # todas as opções
+```
+
+Builds com a árvore suja ganham o sufixo `-dirty` e o script se recusa a
+publicá-las — uma imagem assim não corresponde a nenhum commit.
+
 A aplicação sobe em `http://localhost:8080` e o banco fica no volume
 `amigo-data` (`/data/amigo.db` dentro do container).
 
