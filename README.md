@@ -21,8 +21,9 @@ abriu o resultado — mas **nunca** mostra os pares.
    que aparece no painel como *viu o sorteio*.
 
 O sorteio embaralha os participantes e os liga em um único ciclo
-(`a → b → c → a`): ninguém tira a si mesmo e, com 3+ pessoas, não existem pares
-mútuos.
+(`a → b → c → a`): ninguém tira a si mesmo e não existem pares mútuos. O
+sorteio exige **no mínimo 3 participantes** — com duas pessoas o par mútuo é o
+único arranjo possível.
 
 ## Rodando em desenvolvimento
 

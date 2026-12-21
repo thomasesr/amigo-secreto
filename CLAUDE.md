@@ -20,7 +20,8 @@ Portuguese; code, comments, and commit messages are in English.
 - The first account created is the only organizer. Decided inside the `INSERT` in
   `src/routes/auth.rs` and backed by the partial unique index in
   `migrations/0002_single_organizer.sql`.
-- The draw builds one cycle over shuffled participants: no self-draws, and no mutual pairs at 3+.
+- The draw builds one cycle over shuffled participants: no self-draws, no mutual pairs. It refuses
+  to run below `draw::MIN_PARTICIPANTS` (3), since two people can only be paired mutually.
 - The organizer never sees the pairings (`AGENTS.md`, R10).
 - Wishes freeze and registration closes the moment the draw runs.
 

@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use crate::auth::Organizer;
-use crate::draw::draw_pairs;
+use crate::draw::{draw_pairs, MIN_PARTICIPANTS};
 use crate::error::{AppError, AppResult};
 use crate::state::AppState;
 
@@ -128,15 +128,21 @@ pub async fn draw(
     let rows: Vec<(i64, i64)> = sqlx::query_as("SELECT id, ready FROM users")
         .fetch_all(&mut *tx)
         .await?;
-    if rows.len() < 2 {
-        return Err(AppError::bad_request("é preciso ter pelo menos 2 participantes"));
+    // Checked here so the organizer gets a clear message instead of a bare
+    // failure, and again inside draw_pairs, which owns the rule.
+    if rows.len() < MIN_PARTICIPANTS {
+        return Err(AppError::bad_request(format!(
+            "é preciso ter pelo menos {MIN_PARTICIPANTS} participantes"
+        )));
     }
     if rows.iter().any(|(_, ready)| *ready == 0) {
         return Err(AppError::conflict("nem todo mundo está pronto"));
     }
 
     let ids: Vec<i64> = rows.into_iter().map(|(id, _)| id).collect();
-    let pairs = draw_pairs(&ids).ok_or_else(|| AppError::bad_request("é preciso ter pelo menos 2 participantes"))?;
+    let pairs = draw_pairs(&ids).ok_or_else(|| {
+        AppError::bad_request(format!("é preciso ter pelo menos {MIN_PARTICIPANTS} participantes"))
+    })?;
 
     for (giver, receiver) in &pairs {
         sqlx::query("INSERT INTO assignments (giver_id, receiver_id) VALUES (?1, ?2)")
