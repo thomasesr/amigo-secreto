@@ -1,0 +1,16 @@
+services:
+  amigo-secreto:
+    build: .
+    image: amigo-secreto:latest
+    container_name: amigo-secreto
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Turn this on once the app sits behind HTTPS.
+      SECURE_COOKIES: "false"
+    volumes:
+      - amigo-data:/data
+
+volumes:
+  amigo-data:
